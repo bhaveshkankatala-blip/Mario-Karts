@@ -1,0 +1,8 @@
+services:
+  - type: web
+    name: hyperdrift-ag-kart
+    runtime: node
+    plan: free
+    buildCommand: npm run render-build
+    startCommand: npm start
+    healthCheckPath: /api/health
