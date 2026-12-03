@@ -1,0 +1,173 @@
+:root {
+  --bg-deep: #050816;
+  --panel-bg: rgba(9, 14, 34, 0.84);
+  --panel-border: rgba(0, 245, 255, 0.35);
+  --cyan: #00f5ff;
+  --magenta: #ff2bd6;
+  --gold: #facc15;
+  --orange: #ff9100;
+  --green: #10b981;
+  --red: #ef4444;
+  --text-main: #f8fafc;
+  --text-dim: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-family: 'Rajdhani', system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+.font-display {
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 245, 255, 0.45);
+  border-radius: 3px;
+}
+
+/* Reusable cyber glass panels */
+.cyber-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 24px rgba(0, 245, 255, 0.12), inset 0 0 18px rgba(0, 245, 255, 0.05);
+  border-radius: 12px;
+}
+
+.cyber-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 245, 255, 0.6);
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.22), rgba(124, 58, 237, 0.28));
+  color: #ffffff;
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.cyber-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 0 22px rgba(0, 245, 255, 0.48);
+  background: linear-gradient(135deg, rgba(0, 245, 255, 0.36), rgba(255, 43, 214, 0.36));
+}
+.cyber-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cyber-btn-magenta {
+  border-color: rgba(255, 43, 214, 0.75);
+  background: linear-gradient(135deg, rgba(255, 43, 214, 0.32), rgba(99, 102, 241, 0.35));
+}
+.cyber-btn-magenta:hover:not(:disabled) {
+  box-shadow: 0 0 24px rgba(255, 43, 214, 0.55);
+}
+
+.cyber-btn-gold {
+  border-color: rgba(250, 204, 21, 0.8);
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.3), rgba(249, 115, 22, 0.35));
+}
+
+.cyber-input {
+  background: rgba(6, 10, 26, 0.9);
+  border: 1px solid rgba(0, 245, 255, 0.4);
+  border-radius: 8px;
+  color: #fff;
+  padding: 10px 14px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  outline: none;
+  width: 100%;
+}
+.cyber-input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 14px rgba(0, 245, 255, 0.35);
+}
+
+/* Animated neon cyber grid background for Title & Lobby */
+.cyber-bg {
+  position: relative;
+  background: radial-gradient(circle at 50% 18%, #1c1045 0%, #070b22 55%, #030510 100%);
+}
+.cyber-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(0, 245, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 43, 214, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+}
+
+/* Glitch animation for Polarity Scrambler debuff */
+@keyframes glitchShake {
+  0%, 100% { transform: translate(0, 0); filter: hue-rotate(0deg); }
+  20% { transform: translate(-3px, 2px); filter: hue-rotate(65deg); }
+  40% { transform: translate(3px, -2px); filter: hue-rotate(-55deg); }
+  60% { transform: translate(-2px, -1px); filter: hue-rotate(90deg); }
+  80% { transform: translate(2px, 2px); filter: hue-rotate(-30deg); }
+}
+
+.glitch-overlay {
+  animation: glitchShake 0.16s infinite;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(245, 158, 11, 0.12) 0px,
+    rgba(245, 158, 11, 0.12) 2px,
+    rgba(255, 43, 214, 0.08) 2px,
+    rgba(255, 43, 214, 0.08) 5px
+  );
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 18px rgba(0, 245, 255, 0.55), inset 0 0 16px rgba(0, 245, 255, 0.2); }
+  50% { box-shadow: 0 0 32px rgba(255, 43, 214, 0.8), inset 0 0 22px rgba(255, 43, 214, 0.35); }
+}
+.roulette-spinning {
+  animation: pulseGlow 0.25s infinite;
+}
+
+@keyframes lockPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 0.95; }
+  50% { transform: translate(-50%, -50%) scale(1.18) rotate(45deg); opacity: 1; }
+}
+.lock-reticle {
+  animation: lockPulse 0.45s ease-in-out infinite;
+}
+
+@keyframes countdownPop {
+  0% { transform: scale(1.7); opacity: 0; }
+  35% { transform: scale(1.0); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 1; }
+}
+.countdown-pop {
+  animation: countdownPop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
